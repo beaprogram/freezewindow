@@ -1,0 +1,61 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FreezeWindow · Halifax weather analysis</title>
+<style>
+:root{font:100% system-ui;color:#172d33;background:#eff4ee}main{max-width:70rem;margin:auto;padding:3rem 1rem}header{background:#153a36;color:#fff;padding:2rem;border-radius:1rem}h1{font-size:clamp(2.3rem,7vw,4rem);margin:.1em 0}p{line-height:1.55}section{background:#fff;border:1px solid #bac9c4;border-radius:.8rem;margin:1.15rem 0;padding:1.2rem}select{font:inherit;padding:.6rem}table{width:100%;border-collapse:collapse;min-width:43rem}th,td{text-align:right;padding:.72rem;border-bottom:1px solid #dbe2dc}th:first-child,td:first-child{text-align:left}thead{background:#e7f1e9}a{color:#004a40}header p{max-width:53rem}.table-wrap{overflow:auto}.chart{display:grid;gap:.42rem;margin:1rem 0 1.5rem}.chart-row{display:grid;grid-template-columns:3.3rem 1fr;gap:.4rem;align-items:center;font-size:.85rem}.chart-track{display:grid;gap:2px;background:#edf1ee;border-radius:.2rem;overflow:hidden}.bar{height:.4rem;background:#155d54}.bar.coast{background:#637b2b}.legend{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.9rem}.legend span::before{content:"";display:inline-block;width:.85rem;height:.55rem;margin-right:.35rem;background:#155d54}.legend span:last-child::before{background:#637b2b}.number{font-size:1.25rem;color:#124c46;font-weight:700}:focus-visible{outline:3px solid #a15008;outline-offset:3px}
+</style>
+<main><header><p>Halifax · Weather operations analysis</p><h1>FreezeWindow</h1>
+<p>Compare days with a freezing low and thawing high at Halifax Stanfield and Shearwater.</p></header>
+<section aria-labelledby="sensitivity"><h2 id="sensitivity">Threshold sensitivity</h2>
+<label for="width">Minimum distance from 0 °C</label>
+<select id="width"><option value="0">0 °C</option><option value="1">1 °C</option><option value="2">2 °C</option></select>
+<p class="number" id="headline" role="status"></p>
+<p>The comparison uses only dates with a valid low and high at both stations. Winter labels refer to the ending year, with a November–March window.</p>
+<div aria-hidden="true"><div class="legend"><span>Airport share of paired days</span><span>Shearwater share of paired days</span></div><div class="chart" id="chart"></div></div>
+<div class="table-wrap"><table><caption>Comparable days by winter</caption><thead><tr>
+<th scope="col">Winter</th><th scope="col">Expected</th><th scope="col">Paired</th><th scope="col">Airport events</th><th scope="col">Shearwater events</th><th scope="col">Disagreements</th></tr></thead><tbody></tbody></table></div>
+<p><a href="windows.csv" download>Download aggregated CSV</a> · <a href="report.json">Download report JSON</a></p></section>
+<section><h2>Interpretation</h2><p>Daily air-temperature extrema indicate crossings of a chosen temperature rule. They cannot establish the time or number of crossings, or the condition of roads and sidewalks. Flagged, missing and inconsistent temperatures are excluded from comparable-day counts.</p><a href="https://api.weather.gc.ca/collections/climate-daily?f=html">Environment and Climate Change Canada daily observations</a></section>
+</main>
+<script id="report" type="application/json">__REPORT__</script>
+<script>
+const report = JSON.parse(document.querySelector('#report').textContent);
+function render() {
+ const width = Number(document.querySelector('#width').value);
+ const rows = report.windows.filter(row => row.width === width);
+ const total = field => rows.reduce((sum, row) => sum + row[field], 0);
+ const covered = total('paired_known');
+ document.querySelector('#headline').textContent =
+   `${total('paired_airport')} airport events and ${total('paired_coastal')} Shearwater events across ${covered} comparable days.`;
+ const chart = document.querySelector('#chart');
+ chart.replaceChildren(...rows.map(row => {
+   const line = document.createElement('div');
+   line.className = 'chart-row';
+   const year = document.createElement('span');
+   year.textContent = row.winter;
+   const track = document.createElement('div');
+   track.className = 'chart-track';
+   for (const key of ['paired_airport','paired_coastal']) {
+     const bar = document.createElement('div');
+     bar.className = key === 'paired_coastal' ? 'bar coast' : 'bar';
+     bar.style.width = (row.paired_known ? 100*row[key]/row.paired_known : 0) + '%';
+     track.append(bar);
+   }
+   line.append(year, track);
+   return line;
+ }));
+ const body = document.querySelector('tbody');
+ body.replaceChildren(...rows.map(row => {
+   const line = document.createElement('tr');
+   for (const key of ['winter','expected','paired_known','paired_airport','paired_coastal','paired_disagree']) {
+     const cell = document.createElement(key === 'winter' ? 'th' : 'td');
+     if (key === 'winter') cell.scope = 'row';
+     cell.textContent = row[key];
+     line.append(cell);
+   }
+   return line;
+ }));
+}
+document.querySelector('#width').addEventListener('change', render);
+render();
+</script>

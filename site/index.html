@@ -1,0 +1,61 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FreezeWindow · Halifax weather analysis</title>
+<style>
+:root{font:100% system-ui;color:#172d33;background:#eff4ee}main{max-width:70rem;margin:auto;padding:3rem 1rem}header{background:#153a36;color:#fff;padding:2rem;border-radius:1rem}h1{font-size:clamp(2.3rem,7vw,4rem);margin:.1em 0}p{line-height:1.55}section{background:#fff;border:1px solid #bac9c4;border-radius:.8rem;margin:1.15rem 0;padding:1.2rem}select{font:inherit;padding:.6rem}table{width:100%;border-collapse:collapse;min-width:43rem}th,td{text-align:right;padding:.72rem;border-bottom:1px solid #dbe2dc}th:first-child,td:first-child{text-align:left}thead{background:#e7f1e9}a{color:#004a40}header p{max-width:53rem}.table-wrap{overflow:auto}.chart{display:grid;gap:.42rem;margin:1rem 0 1.5rem}.chart-row{display:grid;grid-template-columns:3.3rem 1fr;gap:.4rem;align-items:center;font-size:.85rem}.chart-track{display:grid;gap:2px;background:#edf1ee;border-radius:.2rem;overflow:hidden}.bar{height:.4rem;background:#155d54}.bar.coast{background:#637b2b}.legend{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.9rem}.legend span::before{content:"";display:inline-block;width:.85rem;height:.55rem;margin-right:.35rem;background:#155d54}.legend span:last-child::before{background:#637b2b}.number{font-size:1.25rem;color:#124c46;font-weight:700}:focus-visible{outline:3px solid #a15008;outline-offset:3px}
+</style>
+<main><header><p>Halifax · Weather operations analysis</p><h1>FreezeWindow</h1>
+<p>Compare days with a freezing low and thawing high at Halifax Stanfield and Shearwater.</p></header>
+<section aria-labelledby="sensitivity"><h2 id="sensitivity">Threshold sensitivity</h2>
+<label for="width">Minimum distance from 0 °C</label>
+<select id="width"><option value="0">0 °C</option><option value="1">1 °C</option><option value="2">2 °C</option></select>
+<p class="number" id="headline" role="status"></p>
+<p>The comparison uses only dates with a valid low and high at both stations. Winter labels refer to the ending year, with a November–March window.</p>
+<div aria-hidden="true"><div class="legend"><span>Airport share of paired days</span><span>Shearwater share of paired days</span></div><div class="chart" id="chart"></div></div>
+<div class="table-wrap"><table><caption>Comparable days by winter</caption><thead><tr>
+<th scope="col">Winter</th><th scope="col">Expected</th><th scope="col">Paired</th><th scope="col">Airport events</th><th scope="col">Shearwater events</th><th scope="col">Disagreements</th></tr></thead><tbody></tbody></table></div>
+<p><a href="windows.csv" download>Download aggregated CSV</a> · <a href="report.json">Download report JSON</a></p></section>
+<section><h2>Interpretation</h2><p>Daily air-temperature extrema indicate crossings of a chosen temperature rule. They cannot establish the time or number of crossings, or the condition of roads and sidewalks. Flagged, missing and inconsistent temperatures are excluded from comparable-day counts.</p><a href="https://api.weather.gc.ca/collections/climate-daily?f=html">Environment and Climate Change Canada daily observations</a></section>
+</main>
+<script id="report" type="application/json">{"stations":{"8202251":"Halifax Stanfield","8205092":"Shearwater"},"source_rows":6518,"windows":[{"winter":2019,"width":0,"expected":151,"airport_known":149,"airport_events":69,"coastal_known":145,"coastal_events":71,"paired_known":143,"paired_airport":68,"paired_coastal":70,"paired_disagree":16},{"winter":2019,"width":1,"expected":151,"airport_known":149,"airport_events":55,"coastal_known":145,"coastal_events":53,"paired_known":143,"paired_airport":55,"paired_coastal":53,"paired_disagree":20},{"winter":2019,"width":2,"expected":151,"airport_known":149,"airport_events":37,"coastal_known":145,"coastal_events":41,"paired_known":143,"paired_airport":37,"paired_coastal":41,"paired_disagree":22},{"winter":2020,"width":0,"expected":152,"airport_known":147,"airport_events":84,"coastal_known":147,"coastal_events":90,"paired_known":142,"paired_airport":83,"paired_coastal":87,"paired_disagree":24},{"winter":2020,"width":1,"expected":152,"airport_known":147,"airport_events":58,"coastal_known":147,"coastal_events":70,"paired_known":142,"paired_airport":57,"paired_coastal":68,"paired_disagree":29},{"winter":2020,"width":2,"expected":152,"airport_known":147,"airport_events":39,"coastal_known":147,"coastal_events":44,"paired_known":142,"paired_airport":38,"paired_coastal":43,"paired_disagree":25},{"winter":2021,"width":0,"expected":151,"airport_known":132,"airport_events":61,"coastal_known":148,"coastal_events":75,"paired_known":129,"paired_airport":59,"paired_coastal":66,"paired_disagree":29},{"winter":2021,"width":1,"expected":151,"airport_known":132,"airport_events":44,"coastal_known":148,"coastal_events":51,"paired_known":129,"paired_airport":42,"paired_coastal":45,"paired_disagree":35},{"winter":2021,"width":2,"expected":151,"airport_known":132,"airport_events":24,"coastal_known":148,"coastal_events":35,"paired_known":129,"paired_airport":24,"paired_coastal":31,"paired_disagree":17},{"winter":2022,"width":0,"expected":151,"airport_known":150,"airport_events":83,"coastal_known":147,"coastal_events":76,"paired_known":146,"paired_airport":81,"paired_coastal":75,"paired_disagree":28},{"winter":2022,"width":1,"expected":151,"airport_known":150,"airport_events":63,"coastal_known":147,"coastal_events":59,"paired_known":146,"paired_airport":61,"paired_coastal":59,"paired_disagree":24},{"winter":2022,"width":2,"expected":151,"airport_known":150,"airport_events":44,"coastal_known":147,"coastal_events":42,"paired_known":146,"paired_airport":43,"paired_coastal":42,"paired_disagree":19},{"winter":2023,"width":0,"expected":151,"airport_known":151,"airport_events":90,"coastal_known":150,"coastal_events":87,"paired_known":150,"paired_airport":89,"paired_coastal":87,"paired_disagree":32},{"winter":2023,"width":1,"expected":151,"airport_known":151,"airport_events":73,"coastal_known":150,"coastal_events":65,"paired_known":150,"paired_airport":73,"paired_coastal":65,"paired_disagree":34},{"winter":2023,"width":2,"expected":151,"airport_known":151,"airport_events":44,"coastal_known":150,"coastal_events":43,"paired_known":150,"paired_airport":44,"paired_coastal":43,"paired_disagree":29},{"winter":2024,"width":0,"expected":152,"airport_known":151,"airport_events":81,"coastal_known":150,"coastal_events":83,"paired_known":149,"paired_airport":80,"paired_coastal":82,"paired_disagree":40},{"winter":2024,"width":1,"expected":152,"airport_known":151,"airport_events":54,"coastal_known":150,"coastal_events":54,"paired_known":149,"paired_airport":53,"paired_coastal":53,"paired_disagree":36},{"winter":2024,"width":2,"expected":152,"airport_known":151,"airport_events":34,"coastal_known":150,"coastal_events":31,"paired_known":149,"paired_airport":33,"paired_coastal":31,"paired_disagree":26},{"winter":2025,"width":0,"expected":151,"airport_known":149,"airport_events":72,"coastal_known":145,"coastal_events":74,"paired_known":143,"paired_airport":71,"paired_coastal":73,"paired_disagree":26},{"winter":2025,"width":1,"expected":151,"airport_known":149,"airport_events":49,"coastal_known":145,"coastal_events":56,"paired_known":143,"paired_airport":48,"paired_coastal":55,"paired_disagree":33},{"winter":2025,"width":2,"expected":151,"airport_known":149,"airport_events":31,"coastal_known":145,"coastal_events":42,"paired_known":143,"paired_airport":31,"paired_coastal":41,"paired_disagree":24},{"winter":2026,"width":0,"expected":151,"airport_known":151,"airport_events":74,"coastal_known":150,"coastal_events":78,"paired_known":150,"paired_airport":73,"paired_coastal":78,"paired_disagree":37},{"winter":2026,"width":1,"expected":151,"airport_known":151,"airport_events":49,"coastal_known":150,"coastal_events":49,"paired_known":150,"paired_airport":48,"paired_coastal":49,"paired_disagree":35},{"winter":2026,"width":2,"expected":151,"airport_known":151,"airport_events":35,"coastal_known":150,"coastal_events":36,"paired_known":150,"paired_airport":35,"paired_coastal":36,"paired_disagree":29}]}</script>
+<script>
+const report = JSON.parse(document.querySelector('#report').textContent);
+function render() {
+ const width = Number(document.querySelector('#width').value);
+ const rows = report.windows.filter(row => row.width === width);
+ const total = field => rows.reduce((sum, row) => sum + row[field], 0);
+ const covered = total('paired_known');
+ document.querySelector('#headline').textContent =
+   `${total('paired_airport')} airport events and ${total('paired_coastal')} Shearwater events across ${covered} comparable days.`;
+ const chart = document.querySelector('#chart');
+ chart.replaceChildren(...rows.map(row => {
+   const line = document.createElement('div');
+   line.className = 'chart-row';
+   const year = document.createElement('span');
+   year.textContent = row.winter;
+   const track = document.createElement('div');
+   track.className = 'chart-track';
+   for (const key of ['paired_airport','paired_coastal']) {
+     const bar = document.createElement('div');
+     bar.className = key === 'paired_coastal' ? 'bar coast' : 'bar';
+     bar.style.width = (row.paired_known ? 100*row[key]/row.paired_known : 0) + '%';
+     track.append(bar);
+   }
+   line.append(year, track);
+   return line;
+ }));
+ const body = document.querySelector('tbody');
+ body.replaceChildren(...rows.map(row => {
+   const line = document.createElement('tr');
+   for (const key of ['winter','expected','paired_known','paired_airport','paired_coastal','paired_disagree']) {
+     const cell = document.createElement(key === 'winter' ? 'th' : 'td');
+     if (key === 'winter') cell.scope = 'row';
+     cell.textContent = row[key];
+     line.append(cell);
+   }
+   return line;
+ }));
+}
+document.querySelector('#width').addEventListener('change', render);
+render();
+</script>

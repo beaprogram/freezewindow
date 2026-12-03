@@ -1,0 +1,103 @@
+{
+  "source": "Environment and Climate Change Canada, MSC GeoMet Daily Observations",
+  "licence": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+  "download_recorded_utc": "2026-12-03",
+  "station_names": {
+    "8202251": "Halifax Stanfield",
+    "8205092": "Shearwater"
+  },
+  "files": [
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&LOCAL_YEAR=2018&limit=400&sortby=LOCAL_DATE",
+      "rows": 365,
+      "sha256": "79fbfdbe7eece000800102fbc54521630c4fbbc564d4d7f5f5f3fba9cd87323e"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&LOCAL_YEAR=2019&limit=400&sortby=LOCAL_DATE",
+      "rows": 365,
+      "sha256": "890b1f015ddbf21685db7d0aee529c72dc07e27fe95d069612991e6ae56c61be"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&LOCAL_YEAR=2020&limit=400&sortby=LOCAL_DATE",
+      "rows": 366,
+      "sha256": "9d09e23d944ab0eb1a87ce2bae9d61d349bc2cb4ef02576dbc1744341d43b8cd"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&LOCAL_YEAR=2021&limit=400&sortby=LOCAL_DATE",
+      "rows": 365,
+      "sha256": "88f93b5d3e7ee3bfe8616facb5a1386305631961ac55222a469483951205e253"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&LOCAL_YEAR=2022&limit=400&sortby=LOCAL_DATE",
+      "rows": 365,
+      "sha256": "d3d5748dc462f0c53787e30c068c2e5d227d4815d63f3b29b2a3840a5bf90a4b"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&LOCAL_YEAR=2023&limit=400&sortby=LOCAL_DATE",
+      "rows": 365,
+      "sha256": "0cb047a09fecd89efae695808d09b2ad8bdc346d19a358e46e0ea0330f4bacf2"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&LOCAL_YEAR=2024&limit=400&sortby=LOCAL_DATE",
+      "rows": 366,
+      "sha256": "38892084763151bfea720016be654261d7aec6e876b3fc302bc5d074c5ebc1cd"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&LOCAL_YEAR=2025&limit=400&sortby=LOCAL_DATE",
+      "rows": 365,
+      "sha256": "e718dc631172addbe7eb0dccb6b44846c9e93f0bf39e147d27cbd9f397cd2eaa"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&LOCAL_YEAR=2026&limit=400&sortby=LOCAL_DATE",
+      "rows": 337,
+      "sha256": "84f284e982d9107c4a618b488fee31b7249bcfaae0bdf47dcb67e299871c359d"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8205092&LOCAL_YEAR=2018&limit=400&sortby=LOCAL_DATE",
+      "rows": 365,
+      "sha256": "3f16a2ed4ea052856aaf93856cbe9001a80687dff836762c28d8b44219d440a6"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8205092&LOCAL_YEAR=2019&limit=400&sortby=LOCAL_DATE",
+      "rows": 365,
+      "sha256": "b479b65c62bd963a36cf1e1fbfb1ca10220f22b884d6d5c0f814f19a4122321a"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8205092&LOCAL_YEAR=2020&limit=400&sortby=LOCAL_DATE",
+      "rows": 366,
+      "sha256": "0279e5935ff9355d183ed5af54f3de65d1f8ba4ebc7260a3ba66fbf9c86f0bbd"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8205092&LOCAL_YEAR=2021&limit=400&sortby=LOCAL_DATE",
+      "rows": 365,
+      "sha256": "e56ef820b946500de2bd8d449dccdd16d4b33625d17c1bf43aabdd1539d74d1a"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8205092&LOCAL_YEAR=2022&limit=400&sortby=LOCAL_DATE",
+      "rows": 365,
+      "sha256": "1949e62e957402b917c8943806c51ea8fa780c40308b77166b1faa8c1b087110"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8205092&LOCAL_YEAR=2023&limit=400&sortby=LOCAL_DATE",
+      "rows": 365,
+      "sha256": "7c853ac3721e936cb7c3b2756142b5bc6adc3139aa5a47cd5756c564dd12c355"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8205092&LOCAL_YEAR=2024&limit=400&sortby=LOCAL_DATE",
+      "rows": 366,
+      "sha256": "8e4ff221d6620c84bd65b3f919fe4d4aaa0513f97db2105bb21d249569e95f21"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8205092&LOCAL_YEAR=2025&limit=400&sortby=LOCAL_DATE",
+      "rows": 365,
+      "sha256": "fc636c29593a79f0779c03b3ba58792b3150a213731ddb77e0ffcdbd9d6adec4"
+    },
+    {
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8205092&LOCAL_YEAR=2026&limit=400&sortby=LOCAL_DATE",
+      "rows": 337,
+      "sha256": "3c12c54079ce29f5c54b7c29b82cc85fe350cb1495ee3a01cfd8515f8f3ffb5c"
+    }
+  ],
+  "rows": 6518,
+  "csv_sha256": "1565db0b6a01f46147a48a6ffeb53e0c899a8b2c5c46e1c96c859e070dbb4119"
+}
