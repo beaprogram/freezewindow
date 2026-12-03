@@ -4,6 +4,10 @@
 
 A reproducible analysis of when daily air temperatures cross the freezing point at Halifax Stanfield and Shearwater RCS. The dashboard compares the same local dates across stations and shows how the result changes when the threshold moves away from 0 °C.
 
+## Open the live dashboard
+
+[Open FreezeWindow](https://beaprogram.github.io/freezewindow/) to compare temperatures across thresholds and download the analysis. The site is generated from the versioned station snapshot.
+
 ## Run the analysis and dashboard
 
 Requires Python 3.11 or later.
